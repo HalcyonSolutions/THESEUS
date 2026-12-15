@@ -154,7 +154,7 @@ evaluated under a common traversal budget.
 | **MetaQA** | 43,234 | 9 | 134,741 | Multi-answer | 1-3 | **No** |
 | **PQ** | 2,256 | 13 | 3,377 | Multi-answer | 2–3 | Yes |
 | **PQL** | 6,505 | 411 | 5,597 | Multi-answer | 2–3 | Yes |
-| **CWQ-Composition** | 104,638 | 450 | 673,581 | Single- and multi-answer | 1–5 | Yes |
+| **CWQ-Composition** | 104,638 | 450 | 673,581 | Multi-answer | 1–5 | Yes |
 
 For **KINSHIP** and **MQuAKE-ST**, 1-hop questions are reserved for training in
 the mixed-hop setting. These releases include explicit reference reasoning paths,
@@ -168,7 +168,7 @@ reasoning paths.
 reference trajectories over a separate Freebase-derived KG. Its graph is
 benchmark-conditioned using released queries from all splits; test answers
 are reconstructed from Freebase rather than taken from official withheld
-annotations. The statistics above refer to the December 2026 reference build.
+annotations.
 
 See the individual dataset pages for construction and preprocessing details,
 split statistics, licensing, checksums, and machine-readable metadata.
