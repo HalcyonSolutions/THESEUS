@@ -151,7 +151,7 @@ evaluated under a common traversal budget.
 | --- | --- | --- | ---: | ---: | ---: | --- | :---: | :---: |
 | **KINSHIP** | Family | Original (synthetic) | 24 | 12 | 112 | Single-answer | 1–3 | Yes |
 | **MQuAKE-ST** | General | Wikidata | 38,516 | 665 | 724,141 | Single- and multi-answer | 1–4 | Yes |
-| **MetaQA** | Movies | WikiMovies | 43,234 | 9 | 134,741 | Multi-answer | 1-3 | **No** |
+| **MetaQA** | Movies | WikiMovies | 43,234 | 9 | 133,582 | Multi-answer | 1-3 | **No** |
 | **PQ-Reconstructed** | Biographical | Freebase | 2,256 | 13 | 3,377 | Multi-answer | 2–3 | Yes |
 | **PQL-Reconstructed** | General | Freebase | 6,505 | 411 | 5,597 | Multi-answer | 2–3 | Yes |
 | **CWQ-Composition** | General | Freebase | 104,638 | 450 | 673,581 | Multi-answer | 1–5 | Yes |
