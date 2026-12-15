@@ -147,14 +147,16 @@ evaluated under a common traversal budget.
 
 ## Dataset Summary
 
-| Dataset | Entities | Relations | Triples | QA setting | Hop lengths | Reference paths |
-| --- | ---: | ---: | ---: | --- | :---: | :---: |
-| **KINSHIP** | 24 | 12 | 112 | Single-answer | 1–3 | Yes |
-| **MQuAKE-ST** | 38,516 | 665 | 724,141 | Single- and multi-answer | 1–4 | Yes |
-| **MetaQA** | 43,234 | 9 | 134,741 | Multi-answer | 1-3 | **No** |
-| **PQ** | 2,256 | 13 | 3,377 | Multi-answer | 2–3 | Yes |
-| **PQL** | 6,505 | 411 | 5,597 | Multi-answer | 2–3 | Yes |
-| **CWQ-Composition** | 104,638 | 450 | 673,581 | Multi-answer | 1–5 | Yes |
+| Dataset | Knowledge Type | Graph Origin | Entities | Relations | Triples | QA setting | Hop lengths | Reference paths |
+| --- | --- | --- | ---: | ---: | ---: | --- | :---: | :---: |
+| **KINSHIP** | Family | Original (synthetic) | 24 | 12 | 112 | Single-answer | 1–3 | Yes |
+| **MQuAKE-ST** | General | Wikidata | 38,516 | 665 | 724,141 | Single- and multi-answer | 1–4 | Yes |
+| **MetaQA** | Movies | WikiMovies | 43,234 | 9 | 134,741 | Multi-answer | 1-3 | **No** |
+| **PQ** | Family / biographical | Freebase | 2,256 | 13 | 3,377 | Multi-answer | 2–3 | Yes |
+| **PQL** | General | Freebase | 6,505 | 411 | 5,597 | Multi-answer | 2–3 | Yes |
+| **CWQ-Composition** | General | Freebase | 104,638 | 450 | 673,581 | Multi-answer | 1–5 | Yes |
+
+Knowledge Type describes the knowledge domain; Graph Origin identifies the upstream graph or data collection, independently of reconstruction and QA preprocessing.
 
 For **KINSHIP** and **MQuAKE-ST**, 1-hop questions are reserved for training in
 the mixed-hop setting. These releases include explicit reference reasoning paths,
