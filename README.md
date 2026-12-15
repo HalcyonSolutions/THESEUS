@@ -152,6 +152,8 @@ evaluated under a common traversal budget.
 | **KINSHIP** | 24 | 12 | 112 | Single-answer | 1–3 | Yes |
 | **MQuAKE-ST** | 38,516 | 665 | 724,141 | Single- and multi-answer | 1–4 | Yes |
 | **MetaQA** | 43,234 | 9 | 134,741 | Multi-answer | 1-3 | **No** |
+| **PQ** | 2,256 | 13 | 3,377 | Multi-answer | 2–3 | Yes |
+| **PQL** | 6,505 | 411 | 5,597 | Multi-answer | 2–3 | Yes |
 | **CWQ-Composition** | 104,638 | 450 | 673,581 | Single- and multi-answer | 1–5 | Yes |
 
 For **KINSHIP** and **MQuAKE-ST**, 1-hop questions are reserved for training in
