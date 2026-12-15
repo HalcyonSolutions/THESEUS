@@ -48,7 +48,8 @@ linked below alongside the corresponding THESEUS-formatted versions.
 | Dataset | Original source | THESEUS resource |
 | --- | --- | --- |
 | **MetaQA** | [yuyuz/MetaQA](https://github.com/yuyuz/MetaQA) | [GCS](https://storage.googleapis.com/halcyon_data/multihop_ds/datasets/MetaQA/index.html) |
-| **PathQuestion (PQ/PQL)** | [zmtkeke/IRN – PathQuestion](https://github.com/zmtkeke/IRN/tree/master/PathQuestion) | [Reconstruction Pipeline](https://github.com/HernandezEduin/PathQuestion-Family) |
+| **PQ-Reconstructed / PQL-Reconstructed** | [zmtkeke/IRN – PathQuestion](https://github.com/zmtkeke/IRN/tree/master/PathQuestion) | [Reconstruction Pipeline](https://github.com/HalcyonSolutions/PathQuestion-Family) |
+| **CWQ-Composition** | [ComplexWebQuestions v1.1](https://www.tau-nlp.sites.tau.ac.il/compwebq) | [Reconstruction Pipeline](https://github.com/HalcyonSolutions/CWQ-Composition) |
 | **WC2014** | [zmtkeke/IRN – WC2014](https://github.com/zmtkeke/IRN/tree/master/WC2014) | Coming soon |
 
 > **Dataset attribution.** These benchmarks retain their original authorship. The
@@ -56,8 +57,10 @@ linked below alongside the corresponding THESEUS-formatted versions.
 > reconstruction pipelines, depending on the availability and redistribution
 > permissions of the original datasets. The PathQuestion reconstruction
 > references the original IRN release through a pinned Git submodule rather
-> than redistributing its data. Please cite the original publications and respect
-> their applicable licensing terms.
+> than redistributing its data. The CWQ-Composition pipeline downloads the original
+> CWQ v1.1 and Freebase inputs and reconstructs the benchmark locally without
+> redistributing upstream data or generated datasets. Please cite the original
+> publications and respect their applicable licensing terms.
 
 
 ### Quickstarts and Interactive Navigation
@@ -144,11 +147,19 @@ evaluated under a common traversal budget.
 
 ## Dataset Summary
 
-| Dataset | Entities | Relations | Triples | QA setting | Hop lengths | Reference paths |
-| --- | ---: | ---: | ---: | --- | :---: | :---: |
-| **KINSHIP** | 24 | 12 | 112 | Single-answer | 1–3 | Yes |
-| **MQuAKE-ST** | 38,516 | 665 | 724,141 | Single- and multi-answer | 1–4 | Yes |
-| **MetaQA** | 43,234 | 9 | 134,741 | Multi-answer | 1-3 | **No** |
+| Dataset | Knowledge Domain | Graph Origin | Entities | Relations | Triples | QA | Answer Type | Hop lengths | Reference paths |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- | :---: | :---: |
+| **KINSHIP** | Family | Original (synthetic) | 24 | 12 | 112 | 780 | SA | 1–3 | Yes |
+| **MQuAKE-ST** | General | Wikidata | 38,516 | 665 | 724,141 | 29,081 / 21,979 | SA & MA | 1–4 | Yes |
+| **MetaQA** | Movies | WikiMovies | 43,234 | 9 | 133,582 | 407,513 | MA | 1-3 | **No** |
+| **PQ-Reconstructed** | Biographical | Freebase | 2,256 | 13 | 3,377 | 7,105 | MA | 2–3 | Yes |
+| **PQL-Reconstructed** | General | Freebase | 6,505 | 411 | 5,597 | 2,114 | MA | 2–3 | Yes |
+| **CWQ-Composition** | General | Freebase | 104,638 | 450 | 673,581 | 12,032 | MA | 1–5 | Yes |
+| **WC2014** (reference) | Football | FIFA 2014 player data (DataHub) | 1,127 | 10 | 6,482 | 7,954 | MA | 1–2 | Yes |
+
+Knowledge Domain describes the subject matter; Graph Origin identifies the upstream graph or data collection, independently of reconstruction and QA preprocessing; Answer Type denotes the single-answer (SA) or multi-answer (MA) setting.
+
+QA counts the total number of question instances across all splits, rather than individual answers or reference paths. MQuAKE-ST reports SA and MA counts separately, in that order. PQ/PQL counts refer to reconstructed QA instances, not released QA records or structural families.
 
 For **KINSHIP** and **MQuAKE-ST**, 1-hop questions are reserved for training in
 the mixed-hop setting. These releases include explicit reference reasoning paths,
@@ -158,6 +169,18 @@ fidelity.
 **MetaQA** provides question-answer supervision but does not include reference
 reasoning paths.
 
+**PQ-Reconstructed** and **PQL-Reconstructed** denote the navigation-ready reconstructions of PathQuestion (PQ) and PathQuestion-Large (PQL), respectively, with family-controlled splits and explicit reference paths. PQ focuses on biographical facts, including family relationships and personal attributes.
+
+**CWQ-Composition** reconstructs 12,032 composition QA instances and 63,588
+reference trajectories over a separate Freebase-derived KG. All 1-hop and
+5-hop questions occur exclusively in the training split, while the development
+and test splits contain only 2–4-hop questions. Its graph is
+benchmark-conditioned using released queries from all splits; test answers
+are reconstructed from Freebase rather than taken from official withheld
+annotations.
+
+**WC2014 (WorldCup2014)** is included for reference only. The reported statistics correspond to the combined 1–2-hop compositional QA subset over the unified WC2014 knowledge graph, constructed from [FIFA 2014 player data](https://datahub.io/dataset/fifa-world-cup-2014-all-players). Further details are provided in Appendix C of our paper. A THESEUS reconstruction pipeline is not yet available.
+
 See the individual dataset pages for construction and preprocessing details,
 split statistics, licensing, checksums, and machine-readable metadata.
 
@@ -165,8 +188,8 @@ split statistics, licensing, checksums, and machine-readable metadata.
 
 ## Citation
 
-If you use THESEUS, the released datasets, or the evaluation protocol, please
-cite:
+If you use THESEUS, the released datasets, the reconstruction pipelines, or
+the evaluation protocol, please cite:
 
 ```bibtex
 @article{hernandez2026theseus,
@@ -182,6 +205,8 @@ When using **Kinship (KGQA)**, please also cite the original UCI **Kinship** wor
 When using **MQuAKE-ST**, please also cite the original **MQuAKE** and
 **MQuAKE-Remastered** works as listed on the
 [MQuAKE-ST dataset page](https://storage.googleapis.com/halcyon_data/multihop_ds/datasets/MQuAKE_ST/index.html).
+
+When using **CWQ-Composition**, please also cite Alon Talmor and Jonathan Berant (2018), [*The Web as a Knowledge-base for Answering Complex Questions*](https://aclanthology.org/N18-1059/), and attribute Freebase and CleverThis as described in the [reconstruction repository](https://github.com/HalcyonSolutions/CWQ-Composition).
 
 When using the adapted model implementations, please also cite the
 corresponding original **MINERVA**, **MultiHopKG**, or **SQUIRE** paper.
