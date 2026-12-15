@@ -147,16 +147,21 @@ evaluated under a common traversal budget.
 
 ## Dataset Summary
 
-| Dataset | Knowledge Domain | Graph Origin | Entities | Relations | Triples | QA setting | Hop lengths | Reference paths |
-| --- | --- | --- | ---: | ---: | ---: | --- | :---: | :---: |
-| **KINSHIP** | Family | Original (synthetic) | 24 | 12 | 112 | Single-answer | 1–3 | Yes |
-| **MQuAKE-ST** | General | Wikidata | 38,516 | 665 | 724,141 | Single- and multi-answer | 1–4 | Yes |
-| **MetaQA** | Movies | WikiMovies | 43,234 | 9 | 133,582 | Multi-answer | 1-3 | **No** |
-| **PQ-Reconstructed** | Biographical | Freebase | 2,256 | 13 | 3,377 | Multi-answer | 2–3 | Yes |
-| **PQL-Reconstructed** | General | Freebase | 6,505 | 411 | 5,597 | Multi-answer | 2–3 | Yes |
-| **CWQ-Composition** | General | Freebase | 104,638 | 450 | 673,581 | Multi-answer | 1–5 | Yes |
+| Dataset | Knowledge Domain | Graph Origin | Entities | Relations | Triples | QA Instances | QA setting | Hop lengths | Reference paths |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- | :---: | :---: |
+| **KINSHIP** | Family | Original (synthetic) | 24 | 12 | 112 | 780 | Single-answer | 1–3 | Yes |
+| **MQuAKE-ST** | General | Wikidata | 38,516 | 665 | 724,141 | 29,081 (SA); 21,979 (MA) | Single- and multi-answer | 1–4 | Yes |
+| **MetaQA** | Movies | WikiMovies | 43,234 | 9 | 133,582 | 407,513 | Multi-answer | 1-3 | **No** |
+| **PQ-Reconstructed** | Biographical | Freebase | 2,256 | 13 | 3,377 | 7,105 | Multi-answer | 2–3 | Yes |
+| **PQL-Reconstructed** | General | Freebase | 6,505 | 411 | 5,597 | 2,114 | Multi-answer | 2–3 | Yes |
+| **CWQ-Composition** | General | Freebase | 104,638 | 450 | 673,581 | 12,032 | Multi-answer | 1–5 | Yes |
+| **WC2014** (reference) | Football | FIFA 2014 player data (DataHub) | 1,127 | 10 | 6,482 | 7,954 | Multi-answer | 1–2 | Yes |
 
 Knowledge Domain describes the subject matter; Graph Origin identifies the upstream graph or data collection, independently of reconstruction and QA preprocessing.
+
+QA Instances counts question instances across all splits, rather than answers or reference paths. MQuAKE-ST reports single-answer (SA) and multi-answer (MA) settings separately. PQ/PQL counts refer to reconstructed QA instances, not released QA records or structural families.
+
+**WC2014 (WorldCup2014)** is included for reference only. Its statistics describe the mixed 1–2-hop path-query subset and released navigation graph used in our analysis, not the entire original QA dataset. The original KG was constructed from [FIFA 2014 player data](https://datahub.io/dataset/fifa-world-cup-2014-all-players). A THESEUS reconstruction pipeline is not yet available.
 
 **PQ-Reconstructed** and **PQL-Reconstructed** denote the navigation-ready reconstructions of PathQuestion (PQ) and PathQuestion-Large (PQL), respectively, with family-controlled splits and explicit reference paths. PQ focuses on biographical facts, including family relationships and personal attributes.
 
