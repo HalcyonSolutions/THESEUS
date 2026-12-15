@@ -49,6 +49,7 @@ linked below alongside the corresponding THESEUS-formatted versions.
 | --- | --- | --- |
 | **MetaQA** | [yuyuz/MetaQA](https://github.com/yuyuz/MetaQA) | [GCS](https://storage.googleapis.com/halcyon_data/multihop_ds/datasets/MetaQA/index.html) |
 | **PathQuestion (PQ/PQL)** | [zmtkeke/IRN – PathQuestion](https://github.com/zmtkeke/IRN/tree/master/PathQuestion) | [Reconstruction Pipeline](https://github.com/HernandezEduin/PathQuestion-Family) |
+| **CWQ-Composition** | [ComplexWebQuestions v1.1](https://www.tau-nlp.sites.tau.ac.il/compwebq) | [Reconstruction Pipeline](https://github.com/HernandezEduin/CWQ-Composition) |
 | **WC2014** | [zmtkeke/IRN – WC2014](https://github.com/zmtkeke/IRN/tree/master/WC2014) | Coming soon |
 
 > **Dataset attribution.** These benchmarks retain their original authorship. The
@@ -56,8 +57,10 @@ linked below alongside the corresponding THESEUS-formatted versions.
 > reconstruction pipelines, depending on the availability and redistribution
 > permissions of the original datasets. The PathQuestion reconstruction
 > references the original IRN release through a pinned Git submodule rather
-> than redistributing its data. Please cite the original publications and respect
-> their applicable licensing terms.
+> than redistributing its data. The CWQ-Composition pipeline downloads the original
+> CWQ v1.1 and Freebase inputs and reconstructs the benchmark locally without
+> redistributing upstream data or generated datasets. Please cite the original
+> publications and respect their applicable licensing terms.
 
 
 ### Quickstarts and Interactive Navigation
@@ -149,6 +152,7 @@ evaluated under a common traversal budget.
 | **KINSHIP** | 24 | 12 | 112 | Single-answer | 1–3 | Yes |
 | **MQuAKE-ST** | 38,516 | 665 | 724,141 | Single- and multi-answer | 1–4 | Yes |
 | **MetaQA** | 43,234 | 9 | 134,741 | Multi-answer | 1-3 | **No** |
+| **CWQ-Composition** | 104,638 | 450 | 673,581 | Single- and multi-answer | 1–5 | Yes |
 
 For **KINSHIP** and **MQuAKE-ST**, 1-hop questions are reserved for training in
 the mixed-hop setting. These releases include explicit reference reasoning paths,
@@ -158,6 +162,12 @@ fidelity.
 **MetaQA** provides question-answer supervision but does not include reference
 reasoning paths.
 
+**CWQ-Composition** reconstructs 12,032 composition QA instances and 63,588
+reference trajectories over a separate Freebase-derived KG. Its graph is
+benchmark-conditioned using released queries from all splits; test answers
+are reconstructed from Freebase rather than taken from official withheld
+annotations. The statistics above refer to the December 2026 reference build.
+
 See the individual dataset pages for construction and preprocessing details,
 split statistics, licensing, checksums, and machine-readable metadata.
 
@@ -165,8 +175,8 @@ split statistics, licensing, checksums, and machine-readable metadata.
 
 ## Citation
 
-If you use THESEUS, the released datasets, or the evaluation protocol, please
-cite:
+If you use THESEUS, the released datasets, the reconstruction pipelines, or
+the evaluation protocol, please cite:
 
 ```bibtex
 @article{hernandez2026theseus,
@@ -182,6 +192,8 @@ When using **Kinship (KGQA)**, please also cite the original UCI **Kinship** wor
 When using **MQuAKE-ST**, please also cite the original **MQuAKE** and
 **MQuAKE-Remastered** works as listed on the
 [MQuAKE-ST dataset page](https://storage.googleapis.com/halcyon_data/multihop_ds/datasets/MQuAKE_ST/index.html).
+
+When using **CWQ-Composition**, please also cite Alon Talmor and Jonathan Berant (2018), [*The Web as a Knowledge-base for Answering Complex Questions*](https://aclanthology.org/N18-1059/), and attribute Freebase and CleverThis as described in the [reconstruction repository](https://github.com/HernandezEduin/CWQ-Composition).
 
 When using the adapted model implementations, please also cite the
 corresponding original **MINERVA**, **MultiHopKG**, or **SQUIRE** paper.
