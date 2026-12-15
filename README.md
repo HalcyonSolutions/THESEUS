@@ -48,7 +48,7 @@ linked below alongside the corresponding THESEUS-formatted versions.
 | Dataset | Original source | THESEUS resource |
 | --- | --- | --- |
 | **MetaQA** | [yuyuz/MetaQA](https://github.com/yuyuz/MetaQA) | [GCS](https://storage.googleapis.com/halcyon_data/multihop_ds/datasets/MetaQA/index.html) |
-| **PathQuestion (PQ/PQL)** | [zmtkeke/IRN – PathQuestion](https://github.com/zmtkeke/IRN/tree/master/PathQuestion) | [Reconstruction Pipeline](https://github.com/HernandezEduin/PathQuestion-Family) |
+| **PQ-Reconstructed / PQL-Reconstructed** | [zmtkeke/IRN – PathQuestion](https://github.com/zmtkeke/IRN/tree/master/PathQuestion) | [Reconstruction Pipeline](https://github.com/HernandezEduin/PathQuestion-Family) |
 | **CWQ-Composition** | [ComplexWebQuestions v1.1](https://www.tau-nlp.sites.tau.ac.il/compwebq) | [Reconstruction Pipeline](https://github.com/HernandezEduin/CWQ-Composition) |
 | **WC2014** | [zmtkeke/IRN – WC2014](https://github.com/zmtkeke/IRN/tree/master/WC2014) | Coming soon |
 
@@ -147,16 +147,18 @@ evaluated under a common traversal budget.
 
 ## Dataset Summary
 
-| Dataset | Knowledge Type | Graph Origin | Entities | Relations | Triples | QA setting | Hop lengths | Reference paths |
+| Dataset | Knowledge Domain | Graph Origin | Entities | Relations | Triples | QA setting | Hop lengths | Reference paths |
 | --- | --- | --- | ---: | ---: | ---: | --- | :---: | :---: |
 | **KINSHIP** | Family | Original (synthetic) | 24 | 12 | 112 | Single-answer | 1–3 | Yes |
 | **MQuAKE-ST** | General | Wikidata | 38,516 | 665 | 724,141 | Single- and multi-answer | 1–4 | Yes |
 | **MetaQA** | Movies | WikiMovies | 43,234 | 9 | 134,741 | Multi-answer | 1-3 | **No** |
-| **PQ** | Family / biographical | Freebase | 2,256 | 13 | 3,377 | Multi-answer | 2–3 | Yes |
-| **PQL** | General | Freebase | 6,505 | 411 | 5,597 | Multi-answer | 2–3 | Yes |
+| **PQ-Reconstructed** | Biographical | Freebase | 2,256 | 13 | 3,377 | Multi-answer | 2–3 | Yes |
+| **PQL-Reconstructed** | General | Freebase | 6,505 | 411 | 5,597 | Multi-answer | 2–3 | Yes |
 | **CWQ-Composition** | General | Freebase | 104,638 | 450 | 673,581 | Multi-answer | 1–5 | Yes |
 
-Knowledge Type describes the knowledge domain; Graph Origin identifies the upstream graph or data collection, independently of reconstruction and QA preprocessing.
+Knowledge Domain describes the subject matter; Graph Origin identifies the upstream graph or data collection, independently of reconstruction and QA preprocessing.
+
+**PQ-Reconstructed** and **PQL-Reconstructed** denote the navigation-ready reconstructions of PathQuestion (PQ) and PathQuestion-Large (PQL), respectively, with family-controlled splits and explicit reference paths. PQ focuses on biographical facts, including family relationships and personal attributes.
 
 For **KINSHIP** and **MQuAKE-ST**, 1-hop questions are reserved for training in
 the mixed-hop setting. These releases include explicit reference reasoning paths,
