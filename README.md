@@ -48,8 +48,8 @@ linked below alongside the corresponding THESEUS-formatted versions.
 | Dataset | Original source | THESEUS resource |
 | --- | --- | --- |
 | **MetaQA** | [yuyuz/MetaQA](https://github.com/yuyuz/MetaQA) | [GCS](https://storage.googleapis.com/halcyon_data/multihop_ds/datasets/MetaQA/index.html) |
-| **PQ-Reconstructed / PQL-Reconstructed** | [zmtkeke/IRN – PathQuestion](https://github.com/zmtkeke/IRN/tree/master/PathQuestion) | [Reconstruction Pipeline](https://github.com/HernandezEduin/PathQuestion-Family) |
-| **CWQ-Composition** | [ComplexWebQuestions v1.1](https://www.tau-nlp.sites.tau.ac.il/compwebq) | [Reconstruction Pipeline](https://github.com/HernandezEduin/CWQ-Composition) |
+| **PQ-Reconstructed / PQL-Reconstructed** | [zmtkeke/IRN – PathQuestion](https://github.com/zmtkeke/IRN/tree/master/PathQuestion) | [Reconstruction Pipeline](https://github.com/HalcyonSolutions/PathQuestion-Family) |
+| **CWQ-Composition** | [ComplexWebQuestions v1.1](https://www.tau-nlp.sites.tau.ac.il/compwebq) | [Reconstruction Pipeline](https://github.com/HalcyonSolutions/CWQ-Composition) |
 | **WC2014** | [zmtkeke/IRN – WC2014](https://github.com/zmtkeke/IRN/tree/master/WC2014) | Coming soon |
 
 > **Dataset attribution.** These benchmarks retain their original authorship. The
@@ -201,7 +201,7 @@ When using **MQuAKE-ST**, please also cite the original **MQuAKE** and
 **MQuAKE-Remastered** works as listed on the
 [MQuAKE-ST dataset page](https://storage.googleapis.com/halcyon_data/multihop_ds/datasets/MQuAKE_ST/index.html).
 
-When using **CWQ-Composition**, please also cite Alon Talmor and Jonathan Berant (2018), [*The Web as a Knowledge-base for Answering Complex Questions*](https://aclanthology.org/N18-1059/), and attribute Freebase and CleverThis as described in the [reconstruction repository](https://github.com/HernandezEduin/CWQ-Composition).
+When using **CWQ-Composition**, please also cite Alon Talmor and Jonathan Berant (2018), [*The Web as a Knowledge-base for Answering Complex Questions*](https://aclanthology.org/N18-1059/), and attribute Freebase and CleverThis as described in the [reconstruction repository](https://github.com/HalcyonSolutions/CWQ-Composition).
 
 When using the adapted model implementations, please also cite the
 corresponding original **MINERVA**, **MultiHopKG**, or **SQUIRE** paper.
