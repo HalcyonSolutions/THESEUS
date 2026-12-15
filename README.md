@@ -169,7 +169,9 @@ fidelity.
 reasoning paths.
 
 **CWQ-Composition** reconstructs 12,032 composition QA instances and 63,588
-reference trajectories over a separate Freebase-derived KG. Its graph is
+reference trajectories over a separate Freebase-derived KG. All 1-hop and
+5-hop questions occur exclusively in the training split, while the development
+and test splits contain only 2–4-hop questions. Its graph is
 benchmark-conditioned using released queries from all splits; test answers
 are reconstructed from Freebase rather than taken from official withheld
 annotations.
